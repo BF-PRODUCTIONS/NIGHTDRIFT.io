@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BF Studio</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+<style>
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: black;
+        overflow: hidden;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    /* Força modo horizontal */
+    @media screen and (orientation: portrait) {
+        body::before {
+            content: "Please rotate your device";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 30px;
+        }
+    }
+
+    /* SPINNER (loading moderno) */
+    #spinner {
+        position: absolute;
+        bottom: 20px;
+        right: 25px;
+        width: 45px;
+        height: 45px;
+        border: 5px solid rgba(255,255,255,0.2);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        opacity: 1;
+        transition: opacity 1s;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Vídeo */
+    #introVideo {
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 3s;
+        display: none;
+    }
+
+    /* BF Studio */
+    #bfstudio {
+        position: absolute;
+        top: 40%;
+        width: 100%;
+        text-align: center;
+        color: white;
+        opacity: 0;
+        transition: opacity 3s;
+        font-family: Arial;
+    }
+
+    #bfstudio h1 {
+        font-size: 60px;
+        margin: 0;
+    }
+
+    #bfstudio p {
+        font-size: 28px;
+        margin: 0;
+        opacity: 0.7;
+        font-weight: 300;
+    }
+
+    /* Logo Unreal */
+    #unrealLogo {
+        position: absolute;
+        top: 20%;
+        width: 100%;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 3s;
+    }
+
+    #unrealLogo img {
+        width: 260px;
+        height: 260px;
+    }
+
+</style>
+</head>
+<body>
+
+    <div id="spinner"></div>
+
+    <video id="introVideo" src="https://files.catbox.moe/xas6e5.mp4"></video>
+
+    <div id="bfstudio">
+        <h1>BF Studio</h1>
+        <p>Present</p>
+    </div>
+
+    <div id="unrealLogo">
+        <img src="https://iili.io/ffO7gfV.png">
+    </div>
+
+<script>
+
+    function fadeOutSpinner() {
+        setTimeout(() => {
+            document.getElementById("spinner").style.opacity = 0;
+
+            setTimeout(playVideo, 1000);
+        }, 1500);
+    }
+
+    function playVideo() {
+        const video = document.getElementById("introVideo");
+        video.style.display = "block";
+        video.volume = 1;
+        video.play();
+        video.style.opacity = 1;
+
+        // Após 10s → fade-out
+        setTimeout(() => {
+            video.style.opacity = 0;
+
+            setTimeout(() => {
+                video.style.display = "none";
+                showBFStudio();
+            }, 3000);
+
+        }, 10000);
+    }
+
+    function showBFStudio() {
+        const bfstudio = document.getElementById("bfstudio");
+        bfstudio.style.opacity = 1;
+
+        setTimeout(() => {
+            bfstudio.style.opacity = 0;
+
+            setTimeout(showUnrealLogo, 3000);
+        }, 4000);
+    }
+
+    function showUnrealLogo() {
+        const logo = document.getElementById("unrealLogo");
+        logo.style.opacity = 1;
+
+        setTimeout(() => {
+            logo.style.opacity = 0;
+
+            setTimeout(loopSpinner, 3000);
+        }, 4000);
+    }
+
+    function loopSpinner() {
+        const spinner = document.getElementById("spinner");
+        spinner.style.opacity = 1;
+
+        // loop infinito
+        setInterval(() => {}, 999999999);
+    }
+
+    fadeOutSpinner();
+
+</script>
+
+</body>
+</html>
